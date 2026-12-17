@@ -1,0 +1,25 @@
+{
+  "name": "auto-test-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratório de testes de autenticação: Cypress contra uma API com token de acesso, renovação, permissões e logout.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/servidor.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "cy:open": "cypress open --e2e",
+    "cy:run": "cypress run",
+    "test:e2e": "node scripts/com-servidor.js cypress run",
+    "test:defeitos": "node scripts/prova-de-defeitos.js",
+    "test:sigilo": "node scripts/procurar-vazamento.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "cypress": "^16.6.0",
+    "cypress-mochawesome-reporter": "^5.0.0"
+  }
+}

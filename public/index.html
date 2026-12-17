@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Test Cypress: testes de login por token</title>
+<meta name="description" content="Receba um token, veja-o vencer em 30 segundos e tente enganar a API com oito ataques. Testado com Cypress a cada mudança no código.">
+<meta name="modo" content="navegador">
+<meta name="theme-color" content="#100b24">
+<meta property="og:title" content="Auto Test Cypress">
+<meta property="og:description" content="Oito ataques contra uma API com login por token, testados com Cypress.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://renatotester.github.io/auto-test-cypress/capa.png">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#ataques">Ir para os ataques</a>
+<header class="topo">
+  <a class="marca" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="9.5"/><circle cx="16" cy="16" r="5"/></svg>Auto Test Cypress</a>
+  <nav aria-label="Principal">
+    <a href="#ataques">Ataques</a>
+    <a href="#provas">Resultados</a>
+    <a href="https://github.com/renatotester/auto-test-cypress">Código</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="abertura">
+    <div class="texto">
+      <h1>Um token contra oito ataques</h1>
+      <p class="chamada">Entre numa conta e receba um token, o documento que prova quem você é. Ele vence em 30 segundos. Depois, tente enganar a API.</p>
+      <fieldset class="contas">
+        <legend>Quem vai entrar?</legend>
+        <label><input type="radio" name="conta" value="ana" checked><span>Ana<small>cliente</small></span></label>
+        <label><input type="radio" name="conta" value="bruno"><span>Bruno<small>cliente</small></span></label>
+        <label><input type="radio" name="conta" value="clara"><span>Clara<small>administradora</small></span></label>
+      </fieldset>
+      <div class="acoes">
+        <button class="principal" id="entrar" data-cy="entrar">Entrar na conta</button>
+        <button id="renovar" data-cy="renovar" disabled>Renovar token</button>
+        <button id="sair" data-cy="sair" disabled>Sair</button>
+      </div>
+    </div>
+    <div class="selo" data-cy="selo" data-estado="vazio">
+      <canvas aria-hidden="true"></canvas>
+      <div class="centro"><strong data-cy="contagem">--</strong><span data-cy="estado" role="status">Nenhum token</span></div>
+    </div>
+  </section>
+
+  <section class="documento" aria-label="Conteúdo do token">
+    <div class="parte topo-token"><h2>Cabeçalho</h2><code data-cy="token-cabecalho">aguardando</code><p data-cy="lido-cabecalho">Diz como o token foi assinado.</p></div>
+    <div class="parte corpo-token"><h2>Conteúdo</h2><code data-cy="token-conteudo">aguardando</code><p data-cy="lido-conteudo">Diz quem é a pessoa e até quando vale.</p></div>
+    <div class="parte assinatura-token"><h2>Assinatura</h2><code data-cy="token-assinatura">aguardando</code><p data-cy="lido-assinatura">Prova que ninguém mexeu no resto.</p></div>
+  </section>
+
+  <section id="ataques" class="ataques">
+    <div class="cabeca">
+      <div>
+        <h2>Tente enganar a API</h2>
+        <p>Cada ataque entra como Ana, faz um pedido que deveria ser recusado e confere a resposta.</p>
+      </div>
+      <div class="controles">
+        <label for="defeito">Defeito ligado na API</label>
+        <select id="defeito" data-cy="defeito"><option value="">Nenhum, API correta</option></select>
+        <button class="principal" id="todos" data-cy="todos">Rodar os oito</button>
+      </div>
+    </div>
+    <div class="bancada">
+      <ol id="lista" data-cy="lista"></ol>
+      <div class="visor" data-cy="visor" tabindex="0" role="region" aria-label="Pedido e resposta">
+        <p class="vazio">Escolha um ataque para ver o pedido enviado e a resposta da API.</p>
+      </div>
+    </div>
+    <p class="placar" data-cy="placar" role="status"></p>
+  </section>
+
+  <section id="provas" class="provas">
+    <h2>Os testes também são testados</h2>
+    <p class="intro">O projeto liga seis defeitos na API, um de cada vez. A cada defeito, os testes precisam reprovar. Se algum passar sem ser notado, a publicação é bloqueada.</p>
+    <div class="quadro">
+      <dl id="numeros"></dl>
+      <table><caption>Defeitos ligados de propósito</caption><thead><tr><th scope="col">Defeito na API</th><th scope="col">Testes que reprovaram</th></tr></thead><tbody id="defeitos" data-cy="defeitos"></tbody></table>
+    </div>
+    <p id="origem" class="origem"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Feito por <a href="https://github.com/renatotester">Renato Bernardo</a>. Contas e dados são fictícios.</p>
+  <p id="modo" data-cy="modo"></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

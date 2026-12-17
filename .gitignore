@@ -1,0 +1,8 @@
+node_modules/
+relatorios/
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+site/
+*.log
+.env

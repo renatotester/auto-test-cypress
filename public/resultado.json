@@ -1,0 +1,50 @@
+{
+  "geradoEm": "2026-12-17T13:58:00.780Z",
+  "execucao": null,
+  "cypress": {
+    "total": 68,
+    "passaram": 68
+  },
+  "unidade": {
+    "total": 13,
+    "passaram": 13
+  },
+  "defeitos": [
+    {
+      "defeito": "expirado",
+      "descricao": "A API não confere a validade do token",
+      "reprovados": 2,
+      "total": 53
+    },
+    {
+      "defeito": "assinatura",
+      "descricao": "A API não confere a assinatura do token",
+      "reprovados": 7,
+      "total": 53
+    },
+    {
+      "defeito": "dono",
+      "descricao": "A API não confere de quem é o cofre",
+      "reprovados": 3,
+      "total": 53
+    },
+    {
+      "defeito": "papel",
+      "descricao": "A API não confere se a pessoa é administradora",
+      "reprovados": 2,
+      "total": 53
+    },
+    {
+      "defeito": "logout",
+      "descricao": "Sair da conta não cancela o token",
+      "reprovados": 2,
+      "total": 53
+    },
+    {
+      "defeito": "reuso",
+      "descricao": "O token de renovação pode ser usado mais de uma vez",
+      "reprovados": 1,
+      "total": 53
+    }
+  ]
+}

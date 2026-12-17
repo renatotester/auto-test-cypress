@@ -1,0 +1,5 @@
+{
+  "ana": { "id": 1, "email": "ana@lab.test", "senha": "Ana@2026", "papel": "cliente" },
+  "bruno": { "id": 2, "email": "bruno@lab.test", "senha": "Bruno@2026", "papel": "cliente" },
+  "clara": { "id": 3, "email": "clara@lab.test", "senha": "Clara@2026", "papel": "admin" }
+}

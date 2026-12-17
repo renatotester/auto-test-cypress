@@ -1,0 +1,60 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Testes e prova de defeitos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ hashFiles('package-lock.json') }}
+      - run: npm ci --ignore-scripts && npx cypress install
+      - name: Testes de unidade
+        run: mkdir -p relatorios && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=tap --test-reporter-destination=relatorios/unidade.tap "tests/*.test.js"
+      - name: Cypress (API e tela)
+        run: npm run test:e2e
+      - name: Nenhum token nos relatórios
+        run: npm run test:sigilo
+      - name: Prova de defeitos (6 defeitos, todos precisam ser notados)
+        run: npm run test:defeitos
+      - name: Monta o site
+        run: |
+          node scripts/montar-resultado.js "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          cp -r public site && mkdir site/relatorio && cp -r relatorios/cypress/. site/relatorio/
+          rm -rf site/relatorio/.jsons
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: relatorios, path: relatorios }
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with: { path: site }
+
+  publicar:
+    name: Publicar a demonstração
+    needs: testes
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
